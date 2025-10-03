@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Formulário Elegante</title>
+<style>
+  /* Reseta box-sizing padrão */
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Corpo com centralização e fundo suave */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f3;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
+  }
+
+  /* Container com estilo moderno */
+  .container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 480px;
+    width: 100%;
+  }
+
+  /* Cabeçalho principal */
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 2rem;
+  }
+
+  /* Estilização dos labels */
+  label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #555;
+  }
+
+  /* Inputs com estilo aprimorado */
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #339af0;
+    box-shadow: 0 0 8px rgba(51, 154, 240, 0.3);
+  }
+
+  /* Botão com design moderno */
+  button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.4s, transform 0.2s;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #5a67d8, #6b46c1);
+    transform: translateY(-2px);
+  }
+
+  /* Área de resultado estilizada */
+  #resultado {
+    margin-top: 30px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    min-height: 48px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Seja bem-vindo</h1>
+
+  <label for="nome">Nome:</label>
+  <input type="text" id="nome" placeholder="Digite seu nome" />
+
+  <label for="idade">Idade:</label>
+  <input type="number" id="idade" placeholder="Digite sua idade" min="0" />
+
+  <button onclick="mostrarMensagem()">Enviar</button>
+
+  <div id="resultado"></div>
+</div>
+
+<script>
+function mostrarMensagem() {
+  const idade = document.getElementById('idade').value.trim();
+  const nome = document.getElementById('nome').value.trim();
+
+  if (!idade || !nome) {
+    document.getElementById('resultado').textContent = 'Por favor, preencha todos os campos.';
+    return;
+  }
+
+  document.getElementById('resultado').textContent = `Olá ${idade}, sua idade é ${nome}.`;
+}
+</script>
+
+</body>
+</html>
